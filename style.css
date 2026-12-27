@@ -19,8 +19,6 @@ a:hover {
 }
 
 header {
-    background: url('assets/hero-image.jpg') no-repeat center center/cover;
-    background-attachment: fixed;
     height: 80vh; 
     display: flex;
     justify-content: center;
@@ -31,6 +29,17 @@ header {
     overflow: hidden;
 }
 
+/* Parallax layer: script.js moves it down at half the scroll speed. The gap this
+   leaves at the top of the header is always already scrolled out of view. */
+header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('assets/hero-image.jpg') no-repeat center center/cover;
+    transform: translateY(var(--parallax, 0));
+    will-change: transform;
+}
+
 header::after {
     content: '';
     position: absolute;
@@ -38,8 +47,7 @@ header::after {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(2px);
+    background: rgba(0, 0, 0, 0.35);
     z-index: 1;
 }
 
@@ -266,7 +274,7 @@ footer::after {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.75);
+    background: rgba(0, 0, 0, 0.5);
     z-index: 1;
 }
 
