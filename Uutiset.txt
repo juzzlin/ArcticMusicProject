@@ -1,3 +1,9 @@
+# Remastered 'Hypothermia' EP released
+!DATE: 2026-12-27
+The remastered version of the 'Hypothermia' EP is out now on Spotify, SoundCloud and Bandcamp!
+All four tracks, 'Halla', '0035AM', 'Epic Success' and 'Endless', have been remixed and remastered with our in-house <a href="https://github.com/juzzlin/Noteahead" target="_blank">Noteahead</a> music production environment.
+Watch the <a href="https://www.youtube.com/watch?v=_S8exVvZ36U" target="_blank">full EP video</a> on YouTube, or follow the links above!
+
 # 'Frozenland' EP released
 !DATE: 2026-10-13
 The new EP 'Frozenland' is out now on SoundCloud and Bandcamp!
