@@ -13,12 +13,12 @@ Tidal:
 # Hypothermia (EP)
 
 YouTube:
-YouTube Music: https://music.youtube.com/playlist?list=OLAK5uy_l8_o91Ny0e5T5FUFh1I_KCYq6ckZAUVGw
+YouTube Music: https://music.youtube.com/playlist?list=OLAK5uy_mf-wMFJTju62tG8ynfPZOSt5o3-yjB-b0
 Spotify: https://open.spotify.com/album/55WKCkIcyUhxxO9E0uGq5l
 SoundCloud: https://soundcloud.com/arctic-music-project/sets/hypothermia
 Bandcamp: https://arcticmusicproject.bandcamp.com/album/hypothermia
-Apple Music: https://music.apple.com/us/album/hypothermia-ep/6825321777
-Deezer:
+Apple Music: https://music.apple.com/us/album/hypothermia-2026-versions-ep/6852352723
+Deezer: https://www.deezer.com/album/1178124351
 Tidal:
 !IMAGE: ../../../ArcticMusicProject/2026/Hypothermia_EP/Grafiikka/AlbumCover_3000x3000.png
 
