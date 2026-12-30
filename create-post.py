@@ -27,7 +27,6 @@ X_HANDLES = {
     'Deezer': '@Deezer',
     'Tidal': '@TIDAL',
 }
-TAGLINE = 'Melodic electronic music from Finland 🇫🇮'
 URL_REGEX = re.compile(r'https?://\S+')
 
 
@@ -157,14 +156,18 @@ def split_title(release):
 def create_headline(release):
     title, is_ep = split_title(release)
     if release['archived']:
-        return f"🎧 From the Arctic Music Project archives: {title}{' EP' if is_ep else ''}"
-    return f"❄️ New {'EP' if is_ep else 'single'} {title} is out now!"
+        return f"From the Arctic Music Project archives: {title}{' EP' if is_ep else ''}"
+    return f"My new {'EP' if is_ep else 'single'} {title} is out now!"
 
 
 def create_x_single_link_post(release, links, hashtags):
     title, is_ep = split_title(release)
     (service, url), = links.items()
-    post = f"{title}{' EP' if is_ep else ''} is released on {X_HANDLES.get(service, service)}: {url}"
+    if release['archived']:
+        text = f"{title}{' EP' if is_ep else ''} is released on"
+    else:
+        text = f"My new {'EP' if is_ep else 'single'} {title} is out now on"
+    post = f'{text} {X_HANDLES.get(service, service)}: {url}'
     return ' '.join([post, *(X_SINGLE_LINK_HASHTAGS if hashtags else [])])
 
 
@@ -177,17 +180,13 @@ def create_posts(release, links, platform, text, hashtags):
     link_lines = '\n'.join(f'{service}: {url}' for service, url in links.items())
     tags = '\n\n' + ' '.join(hashtags) if hashtags else ''
 
-    headline = text or create_headline(release)
-    bodies = [f'{headline}\n\n{link_lines}']
-    if not text:
-        bodies.insert(0, f'{headline}\n{TAGLINE}\n\n{link_lines}')
-    for body in bodies:
-        if length(body + tags) <= limit:
-            return [body + tags]
+    body = f'{text or create_headline(release)}\n\n{link_lines}'
+    if length(body + tags) <= limit:
+        return [body + tags]
 
     # Start a thread. The hashtags always go to the first post, as that's the one people find.
     posts = ['']
-    for line in bodies[0].split('\n'):
+    for line in body.split('\n'):
         suffix = tags if len(posts) == 1 else ''
         if posts[-1] and length(posts[-1] + '\n' + line + suffix) > limit:
             posts.append('')
