@@ -14,9 +14,7 @@ import unicodedata
 from urllib.parse import urlsplit
 
 LINKS_FILE = 'BiisienLinkit.txt'
-HASHTAGS = ['#ArcticMusicProject', '#synthpop', '#electronicmusic']
-# Used on X when only one link is selected
-X_SINGLE_LINK_HASHTAGS = ['#music', '#electronic']
+HASHTAGS = ['#ArcticMusicProject', '#music', '#electronic']
 X_HANDLES = {
     'YouTube': '@YouTube',
     'YouTube Music': '@youtubemusic',
@@ -168,7 +166,7 @@ def create_x_single_link_post(release, links, hashtags):
     else:
         text = f"My new {'EP' if is_ep else 'single'} {title} is out now on"
     post = f'{text} {X_HANDLES.get(service, service)}: {url}'
-    return ' '.join([post, *(X_SINGLE_LINK_HASHTAGS if hashtags else [])])
+    return ' '.join([post, *hashtags])
 
 
 def create_posts(release, links, platform, text, hashtags):
