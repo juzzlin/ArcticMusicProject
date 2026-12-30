@@ -105,30 +105,33 @@ def find_platforms(query):
 
 
 def find_links(links, query):
-    """Finds links by comma-separated numbers, ranges or (unique parts of) service names."""
+    """Finds links by comma-separated numbers, ranges or (unique parts of) service names.
+
+    The links are returned in the order they were selected.
+    """
     services = list(links)
     if query.strip().lower() in ('', 'all'):
         return links
     # Numbers can be separated also by spaces, but names may contain them
     query = re.sub(r'(?<=\d)\s*-\s*(?=\d)', '-', query)
     query = re.sub(r'(?<=\d)\s+(?=\d)', ',', query)
-    selected = set()
+    selected = []
     for item in filter(None, (item.strip().lower() for item in query.split(','))):
         if match := re.fullmatch(r'(\d+)(?:-(\d+))?', item):
             first, last = int(match[1]), int(match[2] or match[1])
             if not 1 <= first <= last <= len(services):
                 raise ValueError(f"No such link: '{item}'")
-            selected.update(services[first - 1:last])
+            selected.extend(services[first - 1:last])
             continue
         matches = [s for s in services if s.lower() == item] or [s for s in services if item in s.lower()]
         if not matches:
             raise ValueError(f"No such link: '{item}' (available: {', '.join(services)})")
         if len(matches) > 1:
             raise ValueError(f"Ambiguous link: '{item}' ({', '.join(matches)})")
-        selected.add(matches[0])
+        selected.append(matches[0])
     if not selected:
         raise ValueError('No links selected')
-    return {service: url for service, url in links.items() if service in selected}
+    return {service: links[service] for service in selected}
 
 
 def ask(prompt, find):
@@ -201,7 +204,7 @@ def main():
     parser.add_argument('release', nargs='?', help='number or (part of the) title; asked if omitted')
     parser.add_argument('-p', '--platform', choices=[*PLATFORMS, 'all'], help='asked if omitted and no release is given, otherwise all')
     parser.add_argument('-s', '--links', metavar='LINKS',
-                        help='links to include, e.g. "spotify,bandcamp" or "1,3-5"; asked if omitted and no release is given, otherwise all')
+                        help='links to include, in the given order, e.g. "spotify,bandcamp" or "1,3-5"; asked if omitted and no release is given, otherwise all')
     parser.add_argument('-t', '--text', help='custom opening text')
     parser.add_argument('--no-hashtags', action='store_true', help='leave out the hashtags')
     parser.add_argument('--all', action='store_true', help='include also releases marked with !SKIP')
@@ -228,7 +231,7 @@ def main():
             info()
             for number, service in enumerate(release['links'], 1):
                 info(f'{number:3}. {service}')
-            links = ask('Links, e.g. 1,3-5 [all]: ', lambda query: find_links(release['links'], query))
+            links = ask('Links in the desired order, e.g. 3,1,4-5 [all]: ', lambda query: find_links(release['links'], query))
         if args.platform:
             platforms = find_platforms(args.platform)
         else:
