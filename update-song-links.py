@@ -122,8 +122,9 @@ def inject_html_with_markers(html_path, new_song_content):
         f.write(updated_html)
 
 # Main execution
-songs = parse_songs('BiisienLinkit.txt')
-song_html = process_and_generate_html(songs)
-inject_html_with_markers('index.html', song_html)
+if __name__ == "__main__":
+    songs = parse_songs('BiisienLinkit.txt')
+    song_html = process_and_generate_html(songs)
+    inject_html_with_markers('index.html', song_html)
 
-print("update-song-links.py successfully updated with outer/inner container structure.")
+    print("update-song-links.py successfully updated with outer/inner container structure.")
